@@ -4,6 +4,8 @@ name: agent
 on:
   issues: {types: [labeled]}
   pull_request: {types: [labeled]}
+# The ceiling for the reusable jobs: they read; writes go through the writer App.
+permissions: {contents: read, issues: read, pull-requests: read}
 jobs:
   task:
     if: github.event.label.name == 'start-task' && github.event.issue
