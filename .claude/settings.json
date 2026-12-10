@@ -1,0 +1,6 @@
+{
+  "extraKnownMarketplaces": {
+    "agent-spike": {"source": {"source": "github", "repo": "lab529/agent-spike"}}
+  },
+  "enabledPlugins": {"workflow@agent-spike": true}
+}

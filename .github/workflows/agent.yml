@@ -1,0 +1,17 @@
+name: agent
+# Label an issue `start-task` to have the agent open a PR; label a PR `review` for an
+# advisory review. Everything else lives in lab529/agent-spike.
+on:
+  issues: {types: [labeled]}
+  pull_request: {types: [labeled]}
+jobs:
+  task:
+    if: github.event.label.name == 'start-task' && github.event.issue
+    uses: lab529/agent-spike/.github/workflows/task.yml@main
+    with: {issue: "${{ github.event.issue.number }}"}
+    secrets: inherit
+  review:
+    if: github.event.label.name == 'review' && github.event.pull_request
+    uses: lab529/agent-spike/.github/workflows/review.yml@main
+    with: {pr: "${{ github.event.pull_request.number }}"}
+    secrets: inherit
